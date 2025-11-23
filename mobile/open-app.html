@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open KiranaIQ Mobile App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .link-container {
+            background: #F5F5F5;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            word-break: break-all;
+        }
+        
+        .link {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin: 10px 0;
+            transition: all 0.3s;
+        }
+        
+        .button:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+        
+        .button-secondary {
+            background: #2196F3;
+        }
+        
+        .button-secondary:hover {
+            background: #1976D2;
+        }
+        
+        .instructions {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #E0E0E0;
+            text-align: left;
+        }
+        
+        .instructions h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        .status {
+            padding: 10px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: 600;
+        }
+        
+        .status.success {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+        
+        .status.info {
+            background: #E3F2FD;
+            color: #1976D2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🛒</div>
+        <h1>KiranaIQ</h1>
+        <p class="subtitle">Profit Leak Detector</p>
+        
+        <div class="status info" id="status">
+            Getting app URL...
+        </div>
+        
+        <div class="link-container" id="linkContainer" style="display: none;">
+            <a href="#" id="appLink" class="link" target="_blank">Loading...</a>
+        </div>
+        
+        <button class="button" id="openButton" onclick="openApp()" style="display: none;">
+            📱 Open in Expo Go
+        </button>
+        
+        <button class="button button-secondary" onclick="openWeb()">
+            🌐 Open Web Version
+        </button>
+        
+        <div class="instructions">
+            <h3>How to Use:</h3>
+            <ol>
+                <li><strong>Mobile App:</strong> Click "Open in Expo Go" (requires Expo Go app)</li>
+                <li><strong>Web Version:</strong> Click "Open Web Version" (works in any browser)</li>
+                <li><strong>Direct Link:</strong> Copy the link above and share it</li>
+            </ol>
+        </div>
+    </div>
+    
+    <script>
+        // Get the Expo URL from query parameter or use default
+        const urlParams = new URLSearchParams(window.location.search);
+        let expoUrl = urlParams.get('url') || 'exp://192.168.1.1:8081';
+        
+        // Try to detect the URL automatically
+        function detectExpoUrl() {
+            // This would typically come from the Expo dev server
+            // For now, we'll use a placeholder that user can update
+            const statusEl = document.getElementById('status');
+            const linkContainer = document.getElementById('linkContainer');
+            const linkEl = document.getElementById('appLink');
+            const openButton = document.getElementById('openButton');
+            
+            // Check if URL is provided
+            if (urlParams.get('url')) {
+                expoUrl = urlParams.get('url');
+                statusEl.textContent = '✅ App URL ready!';
+                statusEl.className = 'status success';
+                linkContainer.style.display = 'block';
+                linkEl.href = expoUrl;
+                linkEl.textContent = expoUrl;
+                openButton.style.display = 'block';
+            } else {
+                statusEl.textContent = '⚠️ Enter Expo URL in address bar: ?url=exp://YOUR_URL';
+                statusEl.className = 'status info';
+                linkContainer.style.display = 'block';
+                linkEl.href = '#';
+                linkEl.textContent = 'Add ?url=exp://YOUR_URL to this page URL';
+            }
+        }
+        
+        function openApp() {
+            window.location.href = expoUrl;
+        }
+        
+        function openWeb() {
+            window.open('http://localhost:5173', '_blank');
+        }
+        
+        // Initialize
+        detectExpoUrl();
+    </script>
+</body>
+</html>
+

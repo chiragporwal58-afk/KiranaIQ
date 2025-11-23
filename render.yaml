@@ -1,0 +1,25 @@
+services:
+  # Backend Service
+  - type: web
+    name: kirana-iq-backend
+    env: node
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+    healthCheckPath: /api/health
+
+  # Frontend Service
+  - type: web
+    name: kirana-iq-frontend
+    env: node
+    buildCommand: cd frontend && npm install && npm run build
+    startCommand: cd frontend && npm run preview
+    envVars:
+      - key: VITE_API_URL
+        value: https://kirana-iq-backend.onrender.com/api
+    staticPublishPath: ./frontend/dist
+

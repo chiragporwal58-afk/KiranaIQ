@@ -1,0 +1,459 @@
+.credits-page {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.summary-cards-enhanced {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.summary-card-enhanced {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+  border: 2px solid var(--border-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.summary-card-enhanced::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--primary);
+  transition: width var(--transition-base);
+}
+
+.summary-card-enhanced:hover::before {
+  width: 100%;
+  opacity: 0.05;
+}
+
+.summary-card-enhanced:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+
+.summary-card-enhanced.summary-primary::before {
+  background: var(--info);
+}
+
+.summary-card-enhanced.summary-danger::before {
+  background: var(--danger);
+}
+
+.summary-icon-wrapper {
+  width: 70px;
+  height: 70px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--primary)20, var(--primary)10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.summary-card-enhanced.summary-danger .summary-icon-wrapper {
+  background: linear-gradient(135deg, var(--danger)20, var(--danger)10);
+}
+
+.summary-icon {
+  font-size: 2.5rem;
+}
+
+.summary-content {
+  flex: 1;
+}
+
+.summary-label {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.summary-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.alert-danger {
+  background: linear-gradient(135deg, #FFEBEE 0%, #FCE4EC 100%);
+  border-color: var(--danger);
+}
+
+.credit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.credits-list-enhanced {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.credit-card-enhanced {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+  border: 2px solid var(--border-light);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.credit-card-enhanced::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--primary);
+  transform: scaleY(0);
+  transition: transform var(--transition-base);
+}
+
+.credit-card-enhanced:hover::before {
+  transform: scaleY(1);
+}
+
+.credit-card-enhanced:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary);
+}
+
+.credit-header-enhanced {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--border-light);
+}
+
+.credit-info h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.credit-meta {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.risk-badge-enhanced {
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-weight: 800;
+  font-size: 0.9rem;
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  transition: all var(--transition-base);
+}
+
+.risk-score-display {
+  font-size: 1.1rem;
+}
+
+.credit-body-enhanced {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.amount-display {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--border-light) 100%);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--warning);
+}
+
+.amount-label {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.amount-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.status-badge {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.status-badge.overdue {
+  background: #FFEBEE;
+  color: var(--danger);
+}
+
+.status-badge.pending {
+  background: #E8F5E9;
+  color: var(--success);
+}
+
+.risk-label {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.phone-display {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: var(--bg-primary);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.phone-icon {
+  font-size: 1.2rem;
+}
+
+.notes-preview {
+  padding: 0.75rem;
+  background: #F5F5F5;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  border-left: 3px solid var(--info);
+}
+
+.notes-preview strong {
+  color: var(--text-primary);
+}
+
+.credit-actions-enhanced {
+  display: flex;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--border-light);
+  flex-wrap: wrap;
+}
+
+.btn-action {
+  flex: 1;
+  min-width: 100px;
+  padding: 0.75rem;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-whatsapp-action {
+  background: #25D366;
+  color: white;
+}
+
+.btn-whatsapp-action:hover {
+  background: #20BA5A;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-view {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-view:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-success-action {
+  background: var(--success);
+  color: white;
+}
+
+.btn-success-action:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-delete {
+  background: var(--danger);
+  color: white;
+}
+
+.btn-delete:hover {
+  background: #d32f2f;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Credit Detail Modal */
+.credit-detail-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: var(--bg-primary);
+  border-radius: var(--radius-md);
+}
+
+.detail-item.notes-item {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.detail-label {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.detail-value {
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.detail-value.warning {
+  color: var(--warning);
+}
+
+.amount-highlight {
+  color: var(--danger);
+  font-size: 1.5rem;
+}
+
+.risk-score {
+  font-size: 1.2rem;
+}
+
+.recovery-steps-section {
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #E3F2FD 0%, #F1F8F4 100%);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--info);
+}
+
+.recovery-steps-section h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.recovery-steps-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.recovery-steps-list li {
+  padding-left: 1.5rem;
+  position: relative;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.recovery-steps-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--info);
+  font-weight: bold;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--border-light);
+}
+
+.btn-whatsapp {
+  background: #25D366;
+  color: white;
+  flex: 1;
+}
+
+.btn-whatsapp:hover {
+  background: #20BA5A;
+}
+
+@media (max-width: 768px) {
+  .summary-cards-enhanced {
+    grid-template-columns: 1fr;
+  }
+  
+  .credit-actions-enhanced {
+    flex-direction: column;
+  }
+  
+  .btn-action {
+    width: 100%;
+  }
+  
+  .modal-actions {
+    flex-direction: column;
+  }
+}
